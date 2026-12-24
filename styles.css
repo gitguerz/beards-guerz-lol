@@ -162,3 +162,53 @@ h3 { font-family: var(--body); font-weight: 700; letter-spacing: 0; } /* card he
 h1, h2 { font-weight: 700; letter-spacing: -0.01em; } /* bold classic serif headings, like gold-leaf lettering on a shop window */
 .hero h1 { font-weight: 700; } /* same for the main headline */
 @media (max-width: 420px) { .logo { font-size: 1.2rem; white-space: nowrap; } .rating { font-size: 0.85rem; padding: 7px 14px; } } /* keep the shop name and rating pill on one line on small phones */
+
+/* ===== Beards & Shears' own look: a leather razor strop with stitched edges ===== */
+.beards { --saddle: #2A1A12; --cognac: #8B4A24; --cognac-light: #B4703F; --thread: #EFE3CC; --steel: #A9B1BA; --slab: 'Zilla Slab', Georgia, serif; background: #F6F0E6; } /* dark saddle, cognac leather, cream thread, razor steel */
+.beards h1, .beards h2, .beards .logo { font-family: var(--slab); font-weight: 700; letter-spacing: 0; } /* sturdy slab, like letters stamped into leather */
+.beards .hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.02; } /* big headline */
+.beards h2 { color: var(--saddle); } /* dark headings on light bands */
+.beards .visit h2 { color: var(--thread); } /* cream on the dark visit band */
+.beards .hero-shade { background: linear-gradient(90deg, rgba(42, 26, 18, 0.92) 0%, rgba(42, 26, 18, 0.55) 45%, rgba(42, 26, 18, 0.05) 75%), linear-gradient(0deg, rgba(42, 26, 18, 0.95) 0%, rgba(42, 26, 18, 0) 55%); } /* saddle-brown shade */
+.beards .site-header, .beards .visit { background-color: var(--saddle); } /* saddle header and visit band */
+.beards .flag-stripe { height: 8px; background: linear-gradient(90deg, #6F7780, var(--steel) 30%, #EEF1F4 50%, var(--steel) 70%, #6F7780); } /* a polished steel edge, like a razor blade */
+.beards .eyebrow, .beards .fact-label { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--cognac); } /* plain cognac labels */
+.beards .eyebrow-light { color: var(--thread); } /* cream labels on dark */
+.beards .logo span { color: var(--cognac-light); } /* light cognac line under the name */
+
+/* The price menu is a strip of leather, stitched all the way around */
+.beards .prices { background-color: var(--saddle); } /* dark saddle band */
+.beards .prices-text { position: relative; padding: 48px 40px; border-radius: 14px; background: linear-gradient(160deg, var(--cognac-light), var(--cognac) 45%, #6E3819); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25), 0 24px 50px rgba(0, 0, 0, 0.4); } /* the leather, lighter where the light hits */
+.beards .prices-text::before { content: ""; position: absolute; inset: 12px; border: 2px dashed rgba(239, 227, 204, 0.75); border-radius: 8px; pointer-events: none; } /* the cream stitching just inside the edge */
+.beards .prices h2 { color: var(--thread); text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); } /* heading pressed into the leather */
+.beards .price-list li { border-bottom: 1px solid rgba(42, 26, 18, 0.35); } /* thin creases between services */
+.beards .price-list .name { font-family: var(--slab); font-size: 1.25rem; color: #FFF7EA; } /* service names in the slab */
+.beards .price-list .cost { font-family: var(--slab); font-weight: 700; color: var(--thread); text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); } /* stamped prices */
+.beards .svc-desc, .beards .prices .price-note { color: #F3E4D0; } /* light text that reads on leather */
+.beards .prices .price-note a { color: #fff; } /* white Booksy link */
+.beards .cut-img { border-radius: 14px; border: 6px solid var(--saddle); outline: 2px dashed var(--cognac-light); outline-offset: -14px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4); } /* photo with its own stitched edge */
+
+/* Stitched cards, cognac buttons */
+.beards .service-card, .beards .fact, .beards .steps li, .beards .review { border: 0; box-shadow: none; border-radius: 10px; } /* plain panels */
+.beards .service-card { background: #fff; outline: 2px dashed rgba(139, 74, 36, 0.35); outline-offset: -8px; } /* a faint stitched line inside each card */
+.beards .service-card:hover { transform: none; } /* no hover lift */
+.beards .btn-primary { background: var(--cognac); box-shadow: none; } /* cognac button */
+.beards .btn-primary:hover { background: #6E3819; } /* darker on hover */
+.beards .site-header .btn-primary { background: var(--thread); color: var(--saddle); } /* cream header button */
+.beards .steps li::before { background: var(--cognac); } /* cognac number disc */
+.beards .review::before { color: #C08A2E; } /* brass stars */
+.beards .text-link { color: var(--cognac); } /* cognac links */
+.beards .phone { color: var(--cognac-light); } /* phone number on dark */
+.beards .link-row { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 28px; } /* review links side by side */
+.beards .link-row .text-link { margin-top: 0; } /* the row holds the space above */
+
+/* ===== Phone action bar ===== */
+.action-bar { display: none; } /* hidden on bigger screens */
+@media (max-width: 640px) {
+  .beards .action-bar { display: grid; grid-template-columns: 1.2fr 1fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; } /* three buttons pinned to the bottom */
+  .beards .action-bar a { padding: 16px 6px; text-align: center; font-weight: 700; text-decoration: none; color: var(--thread); background: var(--saddle); } /* saddle Call and Directions */
+  .beards .action-bar .action-main { background: var(--cognac); color: #fff; } /* cognac Book button */
+  .beards { padding-bottom: 60px; } /* room so the bar never covers the footer */
+  .beards .hero .btn-row { display: none; } /* the bottom bar already has these */
+  .beards .prices-text { padding: 40px 24px; } /* tighter leather on phones */
+}
